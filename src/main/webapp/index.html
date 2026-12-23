@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Книга відгуків</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    label { display: block; margin: .75rem 0 .25rem; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+    button { margin-top: .75rem; padding: .5rem 1.25rem; font: inherit; cursor: pointer; }
+    #error { color: #b00020; min-height: 1.5em; }
+    li { border-top: 1px solid #ddd; padding: .75rem 0; list-style: none; }
+    ul { padding: 0; }
+    time { color: #666; font-size: .85rem; margin-left: .5rem; }
+    li p { margin: .35rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>Книга відгуків</h1>
+  <form id="form">
+    <label for="author">Автор</label>
+    <input id="author" name="author" maxlength="64" required>
+    <label for="text">Відгук</label>
+    <textarea id="text" name="text" rows="4" maxlength="1000" required></textarea>
+    <button>Додати</button>
+    <p id="error" role="alert"></p>
+  </form>
+  <h2>Відгуки</h2>
+  <ul id="list"></ul>
+
+  <script>
+    const form = document.getElementById('form');
+    const list = document.getElementById('list');
+    const error = document.getElementById('error');
+
+    async function load() {
+      const response = await fetch('comments');
+      if (!response.ok) {
+        error.textContent = 'Не вдалося завантажити відгуки';
+        return;
+      }
+      const comments = await response.json();
+      list.replaceChildren(...comments.map(c => {
+        const li = document.createElement('li');
+        const author = document.createElement('strong');
+        const time = document.createElement('time');
+        const text = document.createElement('p');
+        // textContent не виконує HTML із відгуку
+        author.textContent = c.author;
+        time.textContent = new Date(c.createdAt).toLocaleString('uk-UA');
+        text.textContent = c.text;
+        li.append(author, time, text);
+        return li;
+      }));
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      error.textContent = '';
+      const response = await fetch('comments', {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(form))
+      });
+      if (response.status === 204) {
+        form.reset();
+        await load();
+      } else {
+        const body = await response.json().catch(() => ({}));
+        error.textContent = 'Помилка: ' + (body.error || response.status);
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
