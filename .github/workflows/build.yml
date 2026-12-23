@@ -14,6 +14,14 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+      - name: Download dependencies
+        # Maven Central інколи відповідає 429, тому повторюємо з паузою
+        run: |
+          for i in 1 2 3 4; do
+            mvn -B -ntp -q -DskipTests package org.eclipse.jetty:jetty-maven-plugin:11.0.24:help && exit 0
+            sleep $((i * 45))
+          done
+          exit 1
       - name: Build and test
         run: |
           set -o pipefail
