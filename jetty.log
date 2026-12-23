@@ -1,0 +1,47 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< ua.edu.sumdu:guestbook >-----------------------
+[INFO] Building Guestbook 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ war ]---------------------------------
+[INFO] 
+[INFO] >>> jetty:11.0.24:run (default-cli) > test-compile @ guestbook >>>
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ guestbook ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ guestbook ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ guestbook ---
+[INFO] skip non existing resourceDirectory /home/runner/work/guestbook-lab1/guestbook-lab1/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ guestbook ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< jetty:11.0.24:run (default-cli) < test-compile @ guestbook <<<
+[INFO] 
+[INFO] 
+[INFO] --- jetty:11.0.24:run (default-cli) @ guestbook ---
+[INFO] Configuring Jetty for project: Guestbook
+[INFO] Classes = /home/runner/work/guestbook-lab1/guestbook-lab1/target/classes
+[INFO] Context path = /
+[INFO] Tmp directory = /home/runner/work/guestbook-lab1/guestbook-lab1/target/tmp
+[INFO] web.xml file = null
+[INFO] Webapp directory = /home/runner/work/guestbook-lab1/guestbook-lab1/src/main/webapp
+[INFO] Web defaults = org/eclipse/jetty/webapp/webdefault.xml
+[INFO] Web overrides =  none
+[INFO] jetty-11.0.24; built: 2024-08-26T18:11:22.448Z; git: 5dfc59a691b748796f922208956bd1f2794bcd16; jvm 21.0.13.1+2-LTS
+[INFO] Session workerName=node0
+18:41:43.745 INFO  AppInit - Database is ready: jdbc:h2:file:./data/guest;AUTO_SERVER=TRUE
+[INFO] Started o.e.j.m.p.MavenWebAppContext@1fd7a37{/,[file:///home/runner/work/guestbook-lab1/guestbook-lab1/src/main/webapp/],AVAILABLE}{file:///home/runner/work/guestbook-lab1/guestbook-lab1/src/main/webapp/}
+[INFO] Started ServerConnector@4dd1548e{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}
+[INFO] Started Server@5700c9db{STARTING}[11.0.24,sto=0] @2956ms
+[INFO] Automatic redeployment disabled, see 'mvn jetty:help' for more redeployment options
+18:41:45.515 INFO  CommentsServlet - New comment: id=1, author=Олена, length=19
+18:41:45.848 INFO  CommentsServlet - New comment: id=2, author=Іван, length=18
+18:41:45.858 WARN  CommentsServlet - Comment rejected: author is required
+18:41:45.874 WARN  CommentsServlet - Comment rejected: text must be at most 1000 characters
+18:41:54.268 INFO  CommentsServlet - New comment: id=3, author=Марія, length=40
+[INFO] Stopped Server@5700c9db{STOPPING}[11.0.24,sto=0]
+[INFO] Stopped ServerConnector@4dd1548e{HTTP/1.1, (http/1.1)}{0.0.0.0:8080}

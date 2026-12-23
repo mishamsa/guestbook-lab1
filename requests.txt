@@ -1,0 +1,10 @@
+$ POST /comments author=Олена
+HTTP 204 
+$ POST /comments author=Іван
+HTTP 204 
+$ POST /comments без author
+HTTP 400 {"error":"author is required"}
+$ POST /comments text 1001
+HTTP 400 {"error":"text must be at most 1000 characters"}
+$ GET /comments
+HTTP 200 [{"id":2,"author":"Іван","text":"Усе працює, дякую.","createdAt":"2026-12-23T18:41:45.647106Z"},{"id":1,"author":"Олена","text":"Чудовий застосунок!","createdAt":"2026-12-23T18:41:45.157883Z"}]
